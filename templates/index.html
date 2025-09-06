@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spatial Spectral Transformer Network</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+<!-- Stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<!-- ===== Navigation ===== -->
+<header class="navbar">
+<div class="brand">
+<span class="logo-icon">🌿</span>
+<span class="logo-name">SSTN</span>
+</div>
+<nav class="nav-links">
+<a href="#about">About</a>
+<a href="#model">Model</a>
+<a href="#upload">Analyze</a>
+<a href="#results">Results</a>
+<a href="#team">Team</a>
+</nav>
+<button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌓</button>
+</header>
+
+<!-- ===== Hero Section ===== -->
+<section class="hero">
+<div class="hero-content">
+<h1 class="headline">
+Spatial–Spectral Transformer Network for <br />
+<span class="gradient-text">Hyperspectral Plant Health Analysis</span>
+</h1>
+<p class="subhead">
+Combining 3D CNN embeddings with dual transformer encoders to capture both spatial and spectral dependencies in hyperspectral data.
+</p>
+<a href="#upload" class="btn cta-btn">Get Started</a>
+</div>
+</section>
+
+<!-- ===== About Section ===== -->
+<section id="about" class="section about">
+<h2 class="section-title">About the Project</h2>
+<div class="about-grid">
+<div class="about-card">
+<h3>Motivation</h3>
+<p>Enable early stress detection in crops by leveraging full-spectrum hyperspectral imagery rather than simple RGB or multispectral snapshots.</p>
+</div>
+<div class="about-card">
+<h3>Innovation</h3>
+<p>Hybrid 3D-CNN + dual Transformer architecture fuses local spatial–spectral features with global self-attention.</p>
+</div>
+<div class="about-card">
+<h3>Applications</h3>
+<p>Precision agriculture, remote sensing, environmental monitoring, and real-time edge-device deployment.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== Model Overview ===== -->
+<section id="model" class="section model">
+  <div class="container">
+    <h2 class="section-title">Model Architecture</h2>
+    <div class="flowchart-container">
+      <div class="flow-box input">Input HSI Cube</div>
+      <div class="arrow">→</div>
+      <div class="flow-box normalize">Data Normalization</div>
+      <div class="arrow">→</div>
+      <div class="flow-box patch">Patch Extraction</div>
+      <div class="arrow">→</div>
+      <div class="flow-box cnn">3D CNN Feature Extraction</div>
+      <div class="arrow">→</div>
+      <div class="flow-box proj">Linear Projection &<br>Positional Embedding</div>
+      <div class="arrow">→</div>
+      <div class="flow-box transformers">
+        <div>Spatial Transformer Encoder</div>
+        <div>Spectral Transformer Encoder</div>
+      </div>
+      <div class="arrow down">↓</div>
+      <div class="flow-box fusion">Feature Fusion</div>
+      <div class="arrow">→</div>
+      <div class="flow-box pool">Global Average Pooling</div>
+      <div class="arrow">→</div>
+      <div class="flow-box classification">Classification Head</div>
+      <div class="arrow">→</div>
+      <div class="flow-box output">Class Prediction</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Upload & Analyze ===== -->
+<section id="upload" class="section upload">
+<h2 class="section-title">Upload & Analyze</h2>
+<p class="center-text">Drag & drop your hyperspectral cube or select files below.</p>
+<div class="upload-box">
+<input type="file" id="fileInput" accept=".hdr,.tif,.raw,.img,.zip" multiple />
+<label for="fileInput" class="upload-label">Choose Files</label>
+<button class="btn analyze-btn">Analyze</button>
+</div>
+</section>
+
+<!-- ===== Results Display ===== -->
+<section id="results" class="section results">
+<h2 class="section-title">Analysis Results</h2>
+<div class="results-placeholder">
+<p class="placeholder-text">Results will appear here once processing completes.</p>
+
+</div>
+</section>
+
+<!-- ===== Team ===== -->
+<section id="team" class="section team">
+<h2 class="section-title">Meet the Team</h2>
+<div class="team-grid">
+<div class="team-card">
+<img src="static/media/swetha3.jpg" alt="Swetha S" />
+<h3>Swetha S</h3>
+</div>
+<div class="team-card">
+<img src="static/media/surya2.jpg" alt="Suryanarayana K" />
+<h3>Suryanarayana K</h3>
+</div>
+<div class="team-card">
+<img src="static/media/jaisree2.jpg" alt="Jaisree M" />
+<h3>Jaisree M</h3>
+</div>
+<div class="team-card">
+<img src="static/media/mannavan.jpg" alt="Mannavan J" />
+<h3>Mannavan J</h3>
+</div>
+</div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+<p>&copy; 2025 Spatial Spectral Transformer Network. All Rights Reserved.</p>
+</footer>
+
+<!-- ===== Minimal JS ===== -->
+<script>
+// Dark/Light Theme Toggle
+const btn = document.getElementById('themeToggle');
+btn.addEventListener('click', () => {
+document.body.classList.toggle('dark');
+});
+
+ const analyzeBtn = document.querySelector(".analyze-btn");
+  const fileInput  = document.getElementById("fileInput");
+  const resultsBox = document.querySelector(".results-placeholder");
+
+  analyzeBtn.addEventListener("click", async () => {
+    if (!fileInput.files.length) {
+      alert("Please choose a file first."); return;
+    }
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    resultsBox.innerHTML = "<p>Processing... please wait ⏳</p>";
+
+    try {
+      const res = await fetch("http://127.0.0.1:5000/predict", { method: "POST", body: formData });
+      const data = await res.json();
+
+      if (!res.ok) {
+        resultsBox.innerHTML = `<p class="placeholder-text" style="color:#c62828;">Error: ${data.error || "Server error"}</p>`;
+        return;
+      }
+
+      // 🟢 Build results table
+      let html = `
+        <table class="results-table">
+          <tr><th>File Name</th><td>${fileInput.files[0].name}</td></tr>
+          <tr><th>File Type</th><td>${fileInput.files[0].type || "Unknown"}</td></tr>
+          <tr><th>Prediction</th><td>🌱 ${data.prediction}</td></tr>
+          ${data.confidence ? `<tr><th>Confidence</th><td>${data.confidence}%</td></tr>` : ""}
+        </table>
+      `;
+
+      
+
+      resultsBox.innerHTML = html;
+      document.querySelector('#results').scrollIntoView({ behavior: 'smooth' });
+    } catch (e) {
+      console.error(e);
+      resultsBox.innerHTML = "<p style='color:#c62828;'>Failed to connect to backend.</p>";
+    }
+  });
+</script>
+</body>
+</html>

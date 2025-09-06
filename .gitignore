@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.pth
+*.egg-info/
+.env
+venv/
+env/
+*.ipynb_checkpoints
+
+# Flask uploads
+uploads/
+instance/
+*.db
+*.sqlite3
+
+# Torch model weights
+Weights/*.pth
+*.pt
+
+# Logs
+*.log
+
+# System
+.DS_Store
+Thumbs.db
+
+# VS Code / IDE
+.vscode/
+.idea/
+*.swp
+
+# Compiled / cache
+*.so
+*.out
+*.o
